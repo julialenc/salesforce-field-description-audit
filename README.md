@@ -1,6 +1,6 @@
 # Salesforce Field Description Automation
 
-> **This project is closed (December 2026).** Agentforce Vibes, built into Salesforce, does the same job and found just as many bad descriptions in a direct comparison. The code works and stays available, but it is not developed further. [Why it was closed](#why-it-was-closed) · [The full comparison](vibes_comparison/README.md)
+> **This was an experimental project, and it is closed (December 2026).** To review field descriptions in a real org, use [Agentforce Vibes](https://admin.salesforce.com/blog/2026/use-agentforce-vibes-to-find-and-fix-metadata-gaps): it is built into Salesforce, does the same job and found just as many bad descriptions in a direct comparison. The code stays available to read and fork. [Why it was closed](#why-it-was-closed) · [The full comparison](vibes_comparison/README.md)
 
 ## What It Is
 

@@ -12,7 +12,7 @@ In September 2026 the Salesforce Admins blog published a [walkthrough by Mike Ge
 
 - **Org:** a Developer Edition. The Opportunity object has 62 custom fields: 57 from this repository's training set, with deliberately messy descriptions, and the five sample fields every Developer Edition has
 - **Expected result:** every field was sorted into *must fix*, *optional* or *fine* before the first chat. *Must fix* means the description is blank, a placeholder or only repeats the name; it contradicts the field type; or it leaves open what the field, a score, a picklist value or a checked box means. Result: 28 must fix, 10 optional, 24 fine
-- **Vibes:** the two messages from the walkthrough, each chat started fresh. The first asks for the fields, the second for a review. No glossary and no hints
+- **Vibes:** with Claude Sonnet 5.5, the two messages from the walkthrough, each chat started fresh. The first asks for the fields, the second for a review. No glossary and no hints
 - **Pass mark:** set before the first chat. If Vibes missed fewer than 3 of the 28 on average over three chats, there was no gap worth filling
 
 ## Result
@@ -49,7 +49,7 @@ Chat 2 is therefore not in the table, and chats 3 and 4 use the longer first mes
 
 - **The result is close on one point.** In chats 1 and 4 Vibes reported `Risk_Category__c`, but asked which kind of risk is meant instead of what separates Low from Critical. Counted as misses, the average is exactly 3. That would have led to a further round with written standards for Vibes. It would not have changed the conclusion about the hints, because six of those nine misses are fields without one
 - **One object, synthetic fields, three chats.** 57 of the 62 fields are the ones the rules were tuned on, which favours the rules
-- **The model was not recorded.** Vibes lets you choose one, and another model may give another result
+- **One model.** All chats used Claude Sonnet 5.5; another model may give another result
 - **Only finding problems was measured.** The quality of the drafts, other objects and real org data were not
-- **The scoring** was done with an AI assistant against the written definition, not by an independent Salesforce Admin
+- **The scoring** was done with an AI assistant against the written definition, not by an independent Salesforce Admin. The assistant was a Claude model too, like the one Vibes used
 - **An earlier, smaller pilot** pasted 20 and 16 fields into Vibes. With the rule findings as hints it agreed with the expected result slightly more often (18 to 20 of 20, and 12 to 13 of 16). Each condition ran only once, and the same hints in a different order gave 17 of 20, so the difference was within the noise. That is why the full-object test followed

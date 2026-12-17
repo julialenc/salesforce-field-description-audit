@@ -1,4 +1,4 @@
-Agentforce Vibes, chat 1 · 17 December 2026
+Agentforce Vibes, chat 1 · 17 December 2026 · Claude Sonnet 5.5
 First message: Salesforce's published wording, sent in chat mode
 Second message: Salesforce's published review prompt, sent in chat mode
 The username and the org name were removed. Nothing else was changed.
