@@ -1,0 +1,246 @@
+Agentforce Vibes, chat 4 · 17 December 2026
+First message: published wording plus a request for descriptions and picklist values, sent in chat mode
+Second message: Salesforce's published review prompt, sent in Plan mode
+The username and the org name were removed. Nothing else was changed.
+
+===== REPLY 1: FIELD LIST =====
+
+I pulled all 62 custom fields on Opportunity from the org "[org name removed]" ([username removed]). 18 of them are picklists, and 9 have no description.
+
+Custom fields and descriptions
+
+
+
+API name	Label	Type	Description
+ACV__c	ACV	Currency(16,2)	ACV for this opportunity, calculated from the Amount and Contract_Term_Months__c fields.
+Approval_Status__c	Approval Status	Picklist	Current deal desk approval status for this opportunity. Values: Not Submitted, Pending Review, Approved, Rejected, Recalled. Controlled by the approval workflow; not editable directly by the sales rep once submitted.
+ARR_Impact__c	ARR Impact	Currency(16,2)	(none)
+Close_Quarter__c	Close Quarter	Text(255)	Indicates close quarter.
+Competitor__c	Competitor	Picklist	Primary competitor identified during the sales cycle. Values: Competitor A, Competitor B, Competitor C, Competitor D, None. Populated by the sales rep during discovery. Used in win/loss analysis and competitive intelligence reporting.
+Contract_Signed_Date__c	Contract Signed Date	Date	Enter the contract reference number and the date the contract was countersigned by the customer's legal representative.
+Contract_Term_Months__c	Contract Term Months	Number(16,2)	Duration of the supply or wholesale agreement in months as agreed in the final negotiation. Common values: 12, 24, 36. Used to calculate total contract value, set the renewal opportunity creation date, and determine volume discount eligibility.
+Current_Generators__c (CurrentGenerators__c)	Current Generator(s)	Text(100)	(none)
+Custom_Pricing_Ref__c	Custom Pricing Ref	Text(255)	(none)
+Deal_Review_Submitted__c	Deal Review Submitted	Checkbox	Check this box once you have submitted the deal review form to your manager for sign-off prior to the forecast call.
+Deal_Size_Category__c	Deal Size Category	Formula (Text)	Categorical classification of the opportunity by net Amount. Calculated by formula: Small (<CHF 10k), Mid-Market (CHF 10k–100k), Enterprise (>CHF 100k). Used to apply the correct approval thresholds and route to the appropriate deal desk queue.
+Deal_Source__c	Deal Source	Picklist	Deal source.
+Deal_Status__c	Deal Status	Picklist	Indicates the current status of this deal.
+Deal_Type__c	Deal Type	Picklist	Classification of this opportunity by commercial motion. Values: New Logo, Expansion, Renewal, Reactivation. Set at opportunity creation. Drives commission calculation rules and separates new business metrics from retention metrics in revenue reporting.
+Decision_Maker_Identified__c	Decision Maker Identified	Checkbox	Checked when the economic decision maker has been identified and engaged in the buying process. Required qualification criterion for opportunities above CHF 50,000. Logged by the account executive when the decision maker attends a discovery or demo call.
+DeliveryInstallationStatus__c	Delivery/Installation Status	Picklist	(none)
+Discount_Approved__c	Discount Approved	Checkbox	Checked when the requested discount has been approved through the deal desk approval workflow. Unlocks the ability to generate a final quote at the discounted rate. Populated automatically when the approval record reaches Approved status.
+Discount_Percent__c	Discount Percent	Number(16,2)	Discount percentage applied to the list price of this opportunity, expressed as a decimal between 0 and 100. Set by the sales rep and subject to deal desk approval above the threshold defined in the pricing policy. Used to calculate the net Amount field.
+Executive_Sponsor__c	Executive Sponsor	Lookup(User)	Reference to the User record of the executive sponsor assigned to this opportunity. Required for all deals above CHF 100,000. Does not override the OwnerId field. Used to drive executive engagement tasks and to populate the EBR invitation list.
+Expected_Margin__c	Expected Margin	Currency(16,2)	Expected gross margin on this opportunity in the org's default currency, calculated by the sales rep based on the agreed pricing and estimated cost of goods. Used in profitability reporting alongside the Amount field.
+Expected_Units__c	Expected Units	Currency(16,2)	Number of individual product units expected to be included in this order, as estimated by the sales rep during scoping.
+Expedition_Kit_Deal__c	Expedition Kit Deal	Checkbox	Checked when this opportunity involves a fully configured expedition kit package for a guided tour operator or corporate mountaineering programme. Triggers the expedition kit workflow and assigns an equipment specialist.
+Gear_Categories_In_Scope__c	Gear Categories In Scope	Multi-Select Picklist	Product categories included in this opportunity's scope. Values: Alpine Hardware, Technical Apparel, Footwear, Camping Equipment, Ski Touring, Navigation and Safety, Hydration. Used to route fulfilment tasks to the correct warehouse picking teams.
+Handoff_Complete__c	Handoff Complete	Checkbox	Checked when the post-sale handoff from the sales team to the customer success team has been completed and logged in the handoff tracker. Set by the automated handoff workflow when all mandatory handoff tasks reach Completed status.
+Implementation_Complexity__c	Implementation Complexity	Picklist	Estimated complexity of fulfilling and onboarding this opportunity, assessed by the sales engineer during scoping. Values: Low, Medium, High, Very High. Drives post-sale resource allocation and implementation timeline estimates.
+Integration_Scope__c	Integration Scope	Text(255)	TBD — to be defined with the solutions team before go-live.
+Internal_Flag__c	Internal Flag	Checkbox	Used by the team for internal tracking.
+Legacy_Forecast_Category__c	Legacy Forecast Category	Text(255)	Deprecated. Forecast category field from the pre-2021 process. No longer populated or used in reporting.
+Legacy_Opp_Id__c	Legacy Opp Id	Text(255)	Opportunity identifier from the pre-2022 CRM system, retained for cross-referencing historical deal records and resolving commission disputes from before the platform migration. Read-only after the migration cutover date of 2022-06-01.
+Legal_Review_Required__c	Legal Review Required	Checkbox	Checked when the prospect has requested changes to the standard supply agreement terms that require review by the legal team. Triggers a legal review task and pauses quote finalisation until the legal team records their decision.
+Loss_Reason__c	Loss Reason	Picklist	Primary reason this opportunity was lost. Values: Price, Competitor, No Decision, Timing, Product Gap, Budget Frozen, Key Contact Left. Required when StageName is set to Closed Lost. Used in win/loss analysis and product roadmap prioritisation.
+MainCompetitors__c	Main Competitor(s)	Text(100)	(none)
+MEDDIC_Score__c	MEDDIC Score	Number(16,2)	MEDDIC qualification score assigned to this opportunity by the account executive during the discovery phase.
+Negotiation_Notes__c	Negotiation Notes	Text(255)	Free-text field storing negotiation notes for this opportunity, including discount requests submitted, justification provided, approval decisions at each level, counter-proposals from the prospect, and final agreed commercial terms.
+Negotiation_Summary__c	Negotiation Summary	Text(255)	Free-text summary of key negotiation points for this opportunity, including discount rationale, non-standard terms agreed, and any side commitments made by the sales rep. Reviewed by deal desk before final approval.
+Old_CRM_Stage__c	Old CRM Stage	Text(255)	Stage value from the legacy CRM. May no longer reflect current usage since the 2022 migration.
+Ops_Reference__c	Ops Reference	Text(255)	Contains the ops reference value for this deal.
+OrderNumber__c	Order Number	Text(8)	(none)
+Partner_Name__c	Partner Name	Text(255)	Name of the channel partner who sourced or co-sold this opportunity. Required when Partner_Sourced__c is true. Used to calculate partner referral fees and to attribute revenue in the channel partner performance report.
+Partner_Sourced__c	Partner Sourced	Checkbox	Checked when this opportunity was sourced by a registered channel partner. Triggers the partner commission calculation workflow and requires Partner_Name__c to be populated before the opportunity can advance past the Qualification stage.
+Pilot_Feedback__c	Pilot Feedback	Checkbox	Stores the written feedback provided by the prospect at the end of the equipment pilot, including scores for each item tested and overall recommendation.
+Pilot_Start_Date__c	Pilot Start Date	Date	Date on which the equipment pilot or gear trial programme was started with this prospect. Populated by the sales engineer when trial items are dispatched. Used to calculate trial duration and trigger follow-up task creation.
+Pipeline_Flag__c	Pipeline Flag	Picklist	Internal pipeline management flag used by the sales operations team to mark opportunities requiring attention in the weekly pipeline review. Values: Clean, Watch, At Risk, Escalated. Updated by the sales ops analyst after each review session.
+Pricing_Model__c	Pricing Model	Picklist	TODO — confirm pricing model taxonomy with finance before activating.
+Primary_Contact__c	Primary Contact	Lookup(Contact)	Reference to the Contact record of the main point of contact for this opportunity on the buyer side. Used to address proposal documents, route contract signature requests, and log call activity against the correct individual.
+Primary_Product_Line__c	Primary Product Line	Picklist	Main product category driving the revenue in this opportunity. Values: Alpine Hardware, Technical Apparel, Footwear, Camping and Bivouac, Ski Touring Equipment, Navigation and Safety, Hydration. Used to route to the correct product specialist.
+QBR_Flag__c	QBR Flag	Checkbox	Flag this opportunity for inclusion in the QBR deck. Check the box before submitting your forecast.
+Renewal_Term_Months__c	Renewal Term Months	Number(16,2)	Check this box to confirm the renewal term has been agreed with the customer.
+Revenue_Type__c	Revenue Type	Picklist	Enter the revenue type as a free-text description of the commercial arrangement for this deal.
+Risk_Category__c	Risk Category	Picklist	Indicates the level of risk associated with this opportunity as assessed by the deal desk.
+Sales_Motion__c	Sales Motion	Picklist	Sales motion applied to this opportunity.
+Seasonal_Delivery_Window__c	Seasonal Delivery Window	Picklist	Target delivery season agreed with the buyer for the goods in this opportunity. Values: Pre-Winter (Sep–Oct), Winter (Nov–Jan), Pre-Summer (Mar–Apr), Summer (May–Jul), Year-Round. Used by logistics to schedule warehouse allocation and carrier booking.
+Segment_Code__c	Segment Code	Picklist	Segment.
+Stage_Override__c	Stage Override	Picklist	Use this field to manually override the stage if the automation has not updated it correctly. Select the correct stage from the list below.
+Stakeholder_Map_Notes__c	Stakeholder Map Notes	Text(255)	Free-text field storing the stakeholder map for this opportunity, including buyer roles identified, level of support, internal dynamics observed, and the engagement strategy agreed between the AE and their manager.
+TCV__c	TCV	Currency(16,2)	(none)
+Technical_Evaluation_Date__c	Technical Evaluation Date	Date	Indicates whether a technical evaluation has been completed for this opportunity and records the evaluator's recommendation.
+Technical_Win__c	Technical Win	Checkbox	Checked when the prospect technical team has confirmed the solution meets their requirements. Typically set after a product demonstration or equipment trial. Required before the opportunity advances to Negotiation stage.
+TrackingNumber__c	Tracking Number	Text(12)	(none)
+UIAA_Certified_Products__c	UIAA Certified Products	Checkbox	Checked when all climbing hardware included in this opportunity is certified to UIAA (Union Internationale des Associations d'Alpinisme) safety standards. Required for opportunities supplying certified guide services or public sector climbing facilities.
+Upsell_Flag__c	Upsell Flag	Checkbox	(none)
+Win_Probability_Band__c	Win Probability Band	Formula (Text)	Qualitative probability band derived from the Probability field. Calculated by formula: Low (0–30%), Medium (31–60%), High (61–99%), Won (100%). Used in pipeline visualisation dashboards and in manager review filters.
+I abbreviated one row by mistake: the API name for "Current Generator(s)" is CurrentGenerators__c, not Current_Generators__c.
+
+Picklist values
+Every value below is active and none is a default. The query doesn't return display order, so the lists aren't in picklist order.
+
+
+
+
+Field	Values
+Approval_Status__c	Not Submitted, Pending Review, Approved, Rejected, Recalled
+Competitor__c	Competitor A, Competitor B, Competitor C, Competitor D, None
+Deal_Source__c	Inbound, Outbound, Partner, Event
+Deal_Status__c	Active, On Hold, Stalled, Closed
+Deal_Type__c	New Logo, Expansion, Renewal, Reactivation
+DeliveryInstallationStatus__c	Yet to begin, In progress, Completed
+Gear_Categories_In_Scope__c (multi-select)	Alpine Hardware, Technical Apparel, Footwear, Camping Equipment, Ski Touring, Navigation and Safety, Hydration
+Implementation_Complexity__c	Low, Medium, High, Very High
+Loss_Reason__c	Price, Competitor, No Decision, Timing, Product Gap, Budget Frozen, Key Contact Left
+Pipeline_Flag__c	Clean, Watch, At Risk, Escalated
+Pricing_Model__c	Per Unit, Volume Band, Subscription, Custom
+Primary_Product_Line__c	Alpine Hardware, Technical Apparel, Footwear, Camping and Bivouac, Ski Touring Equipment, Navigation and Safety, Hydration and Nutrition
+Revenue_Type__c	Product Sale, Rental, Consignment, Service Fee
+Risk_Category__c	Low, Medium, High, Critical
+Sales_Motion__c	Land, Expand, Retain, Partner-Led
+Seasonal_Delivery_Window__c	Pre-Winter (Sep-Oct), Winter (Nov-Jan), Pre-Summer (Mar-Apr), Summer (May-Jul), Year-Round
+Segment_Code__c	SMB, Mid-Market, Enterprise, Strategic
+Stage_Override__c	Prospecting, Qualification, Needs Analysis, Proposal, Negotiation, Closed Won, Closed Lost
+Deal_Size_Category__c and Win_Probability_Band__c are formula fields, so they have no picklist values.
+
+Description problems
+Description doesn't match the field:
+Renewal_Term_Months__c is a number but says "Check this box".
+Revenue_Type__c is a picklist but says "free-text".
+Pilot_Feedback__c is a checkbox but describes stored written feedback.
+Technical_Evaluation_Date__c is a date but describes a yes/no outcome plus a recommendation.
+Contract_Signed_Date__c asks for a reference number as well as a date.
+Expected_Units__c is typed as Currency, though it's a unit count.
+Description doesn't match the picklist: Primary_Product_Line__c lists "Hydration" but the actual value is "Hydration and Nutrition".
+Placeholder descriptions: Integration_Scope__c, Pricing_Model__c, Internal_Flag__c and several one-word entries.
+I used scoped SOQL on FieldDefinition and PicklistValueInfo, so these are live values from the org.
+
+===== REPLY 2: REVIEW =====
+
+Proposed plan
+I made no changes. Everything below comes from read-only queries against the org: FieldDefinition (label, type, description), PicklistValueInfo (values), and the Stage picklist for one comparison.
+
+Field type: standard or custom
+FieldDefinition has no IsCustom column, so I classified by API name. Names ending in __c are custom, and the org has no namespace prefix.
+
+Type	Count	Notes
+Custom	62	Listed in my previous reply.
+Standard	41	Id, Name, StageName, Amount, CloseDate, Type, LeadSource, ForecastCategory, ContactId, OwnerId, Fiscal, Description and so on.
+I did not review the standard fields for description quality, since you asked for that on custom fields only. I do use a few of them below as comparison points.
+
+Part A: Label, API name, type and description describe different things
+1. Renewal_Term_Months__c
+
+Evidence: The label and API name say "Renewal Term Months", and the type is Number(16,2). The description says "Check this box to confirm the renewal term has been agreed with the customer."
+Needs clarification: The description describes a checkbox that confirms agreement. The field is a number of months. Either the description was copied from a different field, or the field is meant to hold both a duration and an agreement status.
+Proposed description: "Length, in months, of the renewal term for this opportunity." The label, API name and type all support this. Confirm whether "agreed with the customer" is a separate concept. I found no checkbox with a matching name.
+2. Revenue_Type__c
+
+Evidence: The type is Picklist, with active values Product Sale, Rental, Consignment and Service Fee. The description says "Enter the revenue type as a free-text description of the commercial arrangement."
+Needs clarification: The description describes a free-text field, but the field is a picklist.
+Proposed description: "Classification of the commercial arrangement for this deal. Values: Product Sale, Rental, Consignment, Service Fee."
+3. Pilot_Feedback__c
+
+Evidence: The type is Checkbox. The description says it "Stores the written feedback provided by the prospect at the end of the equipment pilot, including scores for each item tested and overall recommendation."
+Needs clarification: A checkbox can't store written feedback or scores. Either the type is wrong, such as a text field that was created as a checkbox, or the description is wrong and the field is a flag. If it is a flag, the metadata doesn't say what checked means.
+Proposed description: None. The evidence doesn't say which reading is correct.
+4. Technical_Evaluation_Date__c
+
+Evidence: The type is Date. The description says "Indicates whether a technical evaluation has been completed for this opportunity and records the evaluator's recommendation."
+Needs clarification: A date field can't hold a yes/no result or a recommendation. Also confirm whether the date is when the evaluation was completed or when it was scheduled.
+Proposed description: None. The label and type give "a date for the technical evaluation", but I can't tell which date from the evidence.
+5. Contract_Signed_Date__c
+
+Evidence: The type is Date. The description says "Enter the contract reference number and the date the contract was countersigned by the customer's legal representative."
+Needs clarification: The field holds a date only, but the description also asks for a contract reference number. Confirm where that reference is meant to be stored.
+Proposed description: "Date the contract was countersigned by the customer's legal representative." This is supported by the label and the second half of the existing description.
+6. Expected_Units__c
+
+Evidence: The type is Currency(16,2). The description says "Number of individual product units expected to be included in this order."
+Needs clarification: The label and description agree with each other, but a unit count is stored in a currency-typed field. Confirm whether the type is intentional.
+Proposed description: The existing one is accurate for the concept. The type is what needs review.
+7. Primary_Product_Line__c
+
+Evidence: The description lists "…Navigation and Safety, Hydration." The picklist value is "Hydration and Nutrition". The other six values match.
+Needs clarification: Confirm whether the picklist value or the description is current.
+Proposed description: The existing text with the last value changed to "Hydration and Nutrition", if the picklist is the source of truth.
+8. Stage_Override__c
+
+Evidence:
+The field's values are Prospecting, Qualification, Needs Analysis, Proposal, Negotiation, Closed Won and Closed Lost.
+The standard StageName values are Prospecting, Qualification, Needs Analysis, Value Proposition, Id. Decision Makers, Perception Analysis, Proposal/Price Quote, Negotiation/Review, Closed Won and Closed Lost.
+The description says "Select the correct stage from the list below," but no list appears in it.
+Needs clarification:
+The override list is missing three stages (Value Proposition, Id. Decision Makers, Perception Analysis).
+It names two stages differently (Proposal vs Proposal/Price Quote, Negotiation vs Negotiation/Review).
+It is unclear whether it is meant to mirror StageName.
+The description assumes automation that I did not inspect.
+Proposed description: None. First confirm whether the values should match StageName.
+9. ACV__c
+
+Evidence: The type is Currency(16,2). The description says "calculated from the Amount and Contract_Term_Months__c fields."
+Needs clarification: Other calculated fields in this object show as "Formula (…)", such as Deal_Size_Category__c. This one is a plain currency field, so the metadata doesn't show how it is calculated. The calculation itself isn't stated either.
+Proposed description: None. Confirm the mechanism (flow, Apex, manual) and the calculation.
+10. Segment_Code__c
+
+Evidence: The label and API name say "Segment Code", but the values are SMB, Mid-Market, Enterprise and Strategic, which are names and not codes. The description is just "Segment."
+Needs clarification: Segment of what: the account, the deal, or something else? Deal_Size_Category__c also uses "Mid-Market" and "Enterprise" in its description.
+Proposed description: None. Who or what is being segmented isn't in the metadata.
+Part B: Overlapping concepts, where one description can't be told apart from another
+11. Deal_Type__c and Sales_Motion__c
+
+Evidence:
+Deal_Type__c is described as a "Classification … by commercial motion", with values New Logo, Expansion, Renewal and Reactivation.
+Sales_Motion__c is described as "Sales motion applied to this opportunity", with values Land, Expand, Retain and Partner-Led.
+Needs clarification: The two descriptions use near-identical wording, and the values overlap in meaning (Expansion/Expand, Renewal/Retain). Confirm how they differ.
+Proposed descriptions: Sales_Motion__c: "Sales motion applied to this opportunity. Values: Land, Expand, Retain, Partner-Led." Add the distinction from Deal_Type__c once it is confirmed.
+12. Partner signals: Partner_Sourced__c, Deal_Source__c (value "Partner"), Sales_Motion__c (value "Partner-Led")
+
+Evidence: All three can express partner involvement. Only Partner_Sourced__c has a description that explains behavior: a commission workflow, and Partner_Name__c is required.
+Needs clarification: Which one is authoritative, and whether they must stay consistent.
+Proposed description for Deal_Source__c: "Source of this deal. Values: Inbound, Outbound, Partner, Event." This is based on the values, and the relationship to the other two fields still needs confirming. The current description is "Deal source."
+13. Negotiation_Notes__c and Negotiation_Summary__c
+
+Evidence: Both are Text(255) free text. Both descriptions cover discount requests or rationale and commercial terms. The summary adds "reviewed by deal desk before final approval."
+Needs clarification: What should go in each field, and whether both are needed. I can't separate them from the metadata.
+Proposed description: None.
+14. Competitor__c, MainCompetitors__c and CurrentGenerators__c
+
+Evidence:
+Competitor__c is a picklist for the primary competitor.
+MainCompetitors__c is Text(100) with no description.
+CurrentGenerators__c is Text(100) with no description, and the label says "Generator(s)".
+Needs clarification: How MainCompetitors__c relates to Competitor__c. What "Generator(s)" means here, since the other descriptions in this object refer to mountaineering and outdoor gear.
+Proposed description: None for either.
+15. Primary_Contact__c
+
+Evidence: It is a Lookup(Contact) with a clear description. The standard ContactId field (label "Contact") also exists on Opportunity.
+Needs clarification: When to use Primary_Contact__c rather than ContactId. I did not check Contact Roles.
+Proposed description: The current one is clear. Add a sentence on the distinction if one exists.
+Part C: Missing descriptions
+Field	Evidence	Needs confirmation	Proposed description
+DeliveryInstallationStatus__c	Picklist with values Yet to begin, In progress and Completed.	Whether it tracks delivery, installation or both.	"Status of delivery/installation for this opportunity. Values: Yet to begin, In progress, Completed."
+ARR_Impact__c	Currency(16,2).	What the amount measures and how it is derived.	None.
+TCV__c	Currency(16,2).	Contract_Term_Months__c's description mentions "total contract value", but nothing says this field is that value.	None.
+Custom_Pricing_Ref__c	Text(255).	What it references (quote, approval, document?).	None.
+OrderNumber__c	Text(8).	Which order system.	None.
+TrackingNumber__c	Text(12).	What is tracked.	None.
+Upsell_Flag__c	Checkbox.	Who sets it. Whether it duplicates Deal_Type__c = Expansion or Sales_Motion__c = Expand.	None.
+CurrentGenerators__c, MainCompetitors__c	See finding 14.		None.
+Part D: Descriptions that exist but are too vague to be useful
+Field	Current description	What's unclear	Proposed description
+Close_Quarter__c	"Indicates close quarter."	Calendar or fiscal quarter, the text format, whether it is derived from CloseDate or entered manually. It is Text(255), not a picklist or formula.	None.
+Deal_Status__c	"Indicates the current status of this deal."	How it relates to StageName and IsClosed (it has a "Closed" value), and who maintains it.	"Current status of this deal. Values: Active, On Hold, Stalled, Closed." Add the relationship to Stage once confirmed.
+Risk_Category__c	"Level of risk … as assessed by the deal desk."	What kind of risk, and how it differs from the "At Risk" value in Pipeline_Flag__c.	"Level of risk associated with this opportunity as assessed by the deal desk. Values: Low, Medium, High, Critical."
+Pricing_Model__c	"TODO — confirm pricing model taxonomy with finance before activating."	It is a placeholder. The values (Per Unit, Volume Band, Subscription, Custom) are already active, so the TODO may be outstanding or stale.	None until finance confirms the taxonomy.
+Integration_Scope__c	"TBD — to be defined with the solutions team before go-live."	Placeholder, nothing is defined.	None.
+Ops_Reference__c	"Contains the ops reference value for this deal."	Circular. It doesn't say what the reference points to.	None.
+Internal_Flag__c	"Used by the team for internal tracking."	It doesn't say which team or what is tracked.	None.
+Discount_Percent__c	"…a decimal between 0 and 100"	This is probably a 0–100 scale rather than 0–1, but "decimal" could be read either way.	The existing text with "a number between 0 and 100 (for example, 15 for 15%)". The example is an illustration, so confirm the scale first.
+Checked and not flagged
+The listed values in these descriptions match the picklist values in the org: Approval_Status__c, Competitor__c, Deal_Type__c, Gear_Categories_In_Scope__c, Implementation_Complexity__c, Loss_Reason__c, Pipeline_Flag__c, Seasonal_Delivery_Window__c. For Seasonal_Delivery_Window__c the description uses en dashes where the values use hyphens.
+Legacy_Forecast_Category__c, Legacy_Opp_Id__c and Old_CRM_Stage__c state their legacy status. Old_CRM_Stage__c is a little soft ("may no longer reflect current usage"), but the intent is clear.
+What I didn't verify
+I did not retrieve the formula source for Deal_Size_Category__c and Win_Probability_Band__c, so I can't confirm their descriptions match the formulas.
+I did not check flows, validation rules, Apex or page layouts. Descriptions that cite workflows, such as the approval, handoff and partner commission workflows, are unverified against actual automation.
+A description that looks fine here may still be wrong against live behavior.

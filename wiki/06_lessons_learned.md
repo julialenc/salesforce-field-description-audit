@@ -6,7 +6,7 @@ This chapter records what building and testing the pipeline taught. The other wi
 
 It is written for anyone building a similar system, especially engineers new to putting an LLM inside a real workflow. None of the lessons are specific to Salesforce.
 
-The chapter grows as the project moves forward.
+The project was closed in December 2026; lessons 27 to 29 come from the comparison that led to it.
 
 ---
 
@@ -141,3 +141,15 @@ The design said "a field that fails is logged and the rest go through". The firs
 ## 26. An Error Message Is Part of the Interface
 
 A wrong API key used to produce 27 identical warnings, one per batch, each with a raw HTTP error, and an output file full of failed fields. Now the first such error stops the run and says which line of `config.yml` to fix. Errors that the next attempt can fix (a rate limit, a dropped connection mid-run) are still retried; errors that every attempt will repeat (wrong key, wrong model, wrong endpoint) stop at once. Sort errors by whether waiting helps.
+
+## 27. Look for the Existing Tool First, and Look Again Later
+
+Agentforce Vibes was launched in October 2025, half a year before the first commit here. In September 2026 Salesforce showed it doing exactly this job. Checking what the platform already offers takes an afternoon. Do it before the first line of code, and again before every larger investment, because the platform moves while you build.
+
+## 28. Ask What You Add, Not Whether You Work
+
+The tool passed its own tests, and that said nothing about whether anyone needs it. The useful question was narrower: which problems does it find that the existing product misses? It took one object, 62 fields and four chats to answer. Run that comparison early, with the result that would make you stop written down first.
+
+## 29. An Answer Key Written From Your Rules Flatters Your Rules
+
+In the first pilot, the expected results had been written to match the nine rules, and the rules scored 19 of 20. Against a definition written from the reader's side ("does this leave open what a value means?"), they found 23 of 28. The same definition showed that two descriptions labelled as good for months were not. Define "good" by what the reader needs, not by what your code can check.

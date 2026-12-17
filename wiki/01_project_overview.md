@@ -1,5 +1,7 @@
 # Project Overview
 
+> The project is closed (December 2026). Reasons and the comparison with Agentforce Vibes: [vibes_comparison](../vibes_comparison/README.md).
+
 ## What This Project Does
 
 Salesforce fields carry a description — a short text explaining what a field
@@ -114,6 +116,10 @@ Intended users:
 │   ├── test_cache.py                  # Unit tests for the cache key
 │   ├── test_context.py                # Unit tests for neighbour fields, extra metadata and the org context file
 │   └── test_evaluate.py               # Unit tests for the suggestion checker
+├── vibes_comparison/                  # Why the project was closed: comparison with Agentforce Vibes
+│   ├── README.md                      # Question, method, result, limits
+│   ├── scores.csv                     # All 62 fields: expected result, this tool's rules, Vibes in three chats, with quotes
+│   └── replies/                       # The complete Vibes replies
 ├── wiki/
 │   ├── 01_project_overview.md
 │   ├── 02_how_it_works.md
@@ -122,11 +128,10 @@ Intended users:
 │   ├── 05_architecture_and_reproducibility.md
 │   └── 06_lessons_learned.md          # What building and testing the pipeline taught, for anyone building a similar system
 ├── .gitignore
-├── CONTRIBUTING.md                    # How to change the code safely and check a change
+├── CONTRIBUTING.md                    # How to change the code safely and check a change, for forks
 ├── LICENSE
 ├── NOTICE
 ├── README.md
-├── ROADMAP.md                         # What is left, most important first
 ├── config.example.yml                 # Copy to config.yml and fill in PART 1 (the LLM settings)
 └── requirements.txt
 ```

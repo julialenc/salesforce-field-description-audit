@@ -278,3 +278,40 @@ The org needs a record of what changed, when, and how the decision was made.
 Store the log file after deployment and use it for traceability or troubleshooting.
 
 ---
+
+## Running It on a Salesforce Org
+
+1. A free Developer Edition (https://developer.salesforce.com/signup) or a sandbox, and the Salesforce CLI (the Windows installer at https://developer.salesforce.com/tools/salesforcecli is faster than npm). Log in once: `sf org login web --alias sfdesc-dev`
+2. For a demo: `python scripts/00_a_seed_demo_org.py validate`, then `deploy`, creates the training set's 231 custom fields with their deliberately messy descriptions; `reset` puts them back after a test
+3. In `config.yml`: `source: org`, `salesforce.target_org: <your alias>`, the `objects` to audit, and an approved LLM provider. Keep `write_back: export` for the audit; set `deploy` only when you decide to write to the org
+4. Run `00_check_setup.py`, Script 1, review, Script 2 as above
+
+### Scope and Access
+
+Points to agree with whoever manages access to the org:
+
+- **Which fields.** The objects you list in `config.yml`, custom fields only by default.
+- **What goes to the LLM.** For each field: API name, type, current description, picklist values, formula, lookup target, and label, help text, length and decimal places where set; plus the org context file if you write one. No record data is read or sent. Use an LLM provider your organization approves for this metadata (for example Azure OpenAI); the tool refuses free-tier providers when it reads from an org.
+- **Salesforce access.** Tested with one account only: a **System Administrator in a Developer Edition org**. Reading is a metadata retrieve (Metadata API through the Salesforce CLI); deploying uses the same API to change the field descriptions. **The minimum permissions for retrieving and for deploying have not been tested separately.** Salesforce documents Metadata API access as needing API Enabled plus a metadata permission such as "Modify Metadata Through Metadata API Functions"; treat that as a starting point to verify with your Salesforce administrator, not as a tested access request. A read-only audit with CSV export needs no deploy rights at all.
+- **Where to run it.** A sandbox or a Developer Edition. Never start on production.
+- **Writing back.** `write_back: export` (the default) only writes a CSV. `write_back: deploy` changes the Description of each approved field and nothing else, and asks you to type the org alias before it starts. Every row ends up in a write log.
+
+### From Approved Text to a Release
+
+The CSV is the hand-off to whoever owns your metadata. One approved row from a run:
+
+```
+Object,Field_API_Name,Decision,Old_Description,New_Description
+Account,Customer_Grade__c,Approve,Grade assigned to the customer based on their value and engagement.,"Customer grade band based on last 12 months' net revenue and engagement score, recalculated quarterly. Values: A (top 10%), B (next 20%), C (next 40%), D (rest and new customers). A is best."
+```
+
+**If your team keeps metadata in Git** (Salesforce DX source format), a developer or release engineer copies `New_Description` into the field's file, `force-app/main/default/objects/Account/fields/Customer_Grade__c.field-meta.xml`, and opens a pull request. The diff is one line:
+
+```diff
+-    <description>Grade assigned to the customer based on their value and engagement.</description>
++    <description>Customer grade band based on last 12 months' net revenue and engagement score, recalculated quarterly. Values: A (top 10%), B (next 20%), C (next 40%), D (rest and new customers). A is best.</description>
+```
+
+Who reviews it is your team's rule; a sensible default is the field owner for the meaning and the release owner for the deployment. The tool does not write to your repository: that step, and the pull request, stay with your team.
+
+**If there is no source control** for this metadata, the Admin can apply the CSV in Setup, or use `write_back: deploy` against a sandbox. A deploy is not all-or-nothing: some fields can succeed while others fail (for example a field deleted since the workbook was made). Each row's result, SUCCESS or FAILED with the reason, is in `data/write_log_<timestamp>.xlsx`; check it after every deploy.

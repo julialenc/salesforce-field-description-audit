@@ -1,0 +1,129 @@
+Agentforce Vibes, chat 1 · 17 December 2026
+First message: Salesforce's published wording, sent in chat mode
+Second message: Salesforce's published review prompt, sent in chat mode
+The username and the org name were removed. Nothing else was changed.
+
+===== REPLY 1: FIELD LIST =====
+
+I pulled the field metadata for Opportunity from your org, "[org name removed]" ([username removed]). It's the only authorized org and the project's configured target. The query returned 109 fields: 41 standard and 68 custom (__c).
+
+I ran a scoped EntityParticle query with sf data query. It returns API name, label, type, length, precision, scale and nillability. It doesn't return picklist values, help text, formulas or field-level security.
+
+Standard fields (41)
+
+
+
+API Name	Label	Type
+Id	Opportunity ID	id
+IsDeleted	Deleted	boolean
+AccountId	Account ID	reference
+IsPrivate	Private	boolean
+Name	Name	string(120), required
+Description	Description	textarea(32000)
+StageName	Stage	picklist, required
+Amount	Amount	currency(18,2)
+Probability	Probability (%)	percent
+ExpectedRevenue	Expected Amount	currency(18,2)
+TotalOpportunityQuantity	Quantity	double(18,2)
+CloseDate	Close Date	date, required
+Type	Opportunity Type	picklist
+NextStep	Next Step	string(255)
+LeadSource	Lead Source	picklist
+IsClosed / IsWon	Closed / Won	boolean
+ForecastCategory / ForecastCategoryName	Forecast Category	picklist
+CampaignId, Pricebook2Id, ContactId	Campaign, Price Book, Contact	reference
+OwnerId	Owner ID	reference, required
+HasOpportunityLineItem, HasOpenActivity, HasOverdueTask	Has Line Item, Has Open Activity, Has Overdue Task	boolean
+CreatedDate, CreatedById, LastModifiedDate, LastModifiedById, SystemModstamp	System audit fields	datetime / reference
+LastActivityDate	Last Activity	date
+PushCount	Push Count	integer
+LastStageChangeDate, LastSyncTime		datetime
+FiscalQuarter, FiscalYear, Fiscal	Fiscal period fields	integer / string(6)
+LastViewedDate, LastReferencedDate		datetime
+LastAmountChangedHistoryId, LastCloseDateChangedHistoryId	Opportunity History ID	reference
+Custom fields (68)
+Picklists (19): Approval_Status__c, Competitor__c, Deal_Source__c, Deal_Status__c, Deal_Type__c, DeliveryInstallationStatus__c, Implementation_Complexity__c, Loss_Reason__c, Pipeline_Flag__c, Pricing_Model__c, Primary_Product_Line__c, Revenue_Type__c, Risk_Category__c, Sales_Motion__c, Seasonal_Delivery_Window__c, Segment_Code__c, Stage_Override__c
+Multipicklist (1): Gear_Categories_In_Scope__c
+Currency (6): ACV__c, ARR_Impact__c, Expected_Margin__c, Expected_Units__c, TCV__c
+Number (double) (5): Contract_Term_Months__c, Discount_Percent__c, MEDDIC_Score__c, Renewal_Term_Months__c
+Date (4): Contract_Signed_Date__c, Pilot_Start_Date__c, Technical_Evaluation_Date__c
+Reference (2): Executive_Sponsor__c, Primary_Contact__c
+Checkbox (13): Deal_Review_Submitted__c, Decision_Maker_Identified__c, Discount_Approved__c, Expedition_Kit_Deal__c, Handoff_Complete__c, Internal_Flag__c, Legal_Review_Required__c, Partner_Sourced__c, Pilot_Feedback__c, QBR_Flag__c, Technical_Win__c, UIAA_Certified_Products__c, Upsell_Flag__c
+Text (string) (18): TrackingNumber__c(12), OrderNumber__c(8), CurrentGenerators__c(100), MainCompetitors__c(100), Close_Quarter__c, Custom_Pricing_Ref__c, Integration_Scope__c, Legacy_Forecast_Category__c, Legacy_Opp_Id__c, Negotiation_Notes__c, Negotiation_Summary__c, Old_CRM_Stage__c, Ops_Reference__c, Partner_Name__c, Stakeholder_Map_Notes__c
+Probably formulas (2): Deal_Size_Category__c and Win_Probability_Band__c are strings of length 1300. I haven't confirmed that.
+I haven't checked the picklist values, help text, formulas or who can edit these fields. I can look those up, or pull the full sf sobject describe for Opportunity. If you'd rather have this as a file, I can write the full table to a CSV.
+
+===== REPLY 2: REVIEW =====
+
+I reviewed the retrieved Opportunity metadata and changed nothing. All 68 custom fields have empty help text, so everything below rests on descriptions, field types, picklist values and the IsCalculated flag.
+
+Standard vs custom
+Standard fields (41): the platform fields such as Id, Name, StageName, Amount, CloseDate, OwnerId, LeadSource and ForecastCategory. They have no org-authored descriptions, so I didn't review them.
+Custom fields (68): every API name ending in __c. I reviewed all of them.
+My earlier per-type subtotals for the custom fields were off, so use the types in this review instead.
+
+Findings
+A. Description conflicts with the field's type, label or values
+
+
+
+Field	Evidence	What needs clarification
+Renewal_Term_Months__c	Type double. The description is "Check this box to confirm the renewal term has been agreed…".	Is this a number of months, as the label and API name suggest, or a confirmation flag? The description reads as if it were written for a checkbox.
+Contract_Signed_Date__c	Type date. The description says "Enter the contract reference number and the date…".	A date field can't hold a reference number. Where is the reference number meant to live?
+Technical_Evaluation_Date__c	Type date. The description says "Indicates whether a technical evaluation has been completed… and records the evaluator's recommendation."	The label and type describe a date. The description describes a yes/no flag plus a recommendation. Technical_Win__c is a separate checkbox.
+Pilot_Feedback__c	Type boolean. The description says it "Stores the written feedback… including scores for each item tested".	A checkbox can't store written feedback or scores. Is the type wrong, or is the description wrong?
+Expected_Units__c	Type currency(18,2). The description says "Number of individual product units".	Units are a count, not money. The description fits the label, but the type doesn't.
+Revenue_Type__c	Type picklist (Rental, Product Sale, Consignment, Service Fee). The description says "Enter… as a free-text description".	Is it a picklist or free text?
+Primary_Product_Line__c	The description lists "Hydration". The actual picklist value is "Hydration and Nutrition". The other values match.	The description is out of date, or the value was renamed.
+ACV__c	The description says "calculated from the Amount and Contract_Term_Months__c fields". The field is a plain currency field (IsCalculated = false).	What populates it: automation, manual entry or an integration? I can't confirm any calculation from the metadata.
+Negotiation_Notes__c, Negotiation_Summary__c, Stakeholder_Map_Notes__c	All three are string(255). The descriptions describe long free text: approval decisions at each level, counter-proposals, a stakeholder map and an engagement strategy.	Is 255 characters enough for the content described? Negotiation_Notes__c and Negotiation_Summary__c also overlap, and the metadata doesn't separate them.
+Segment_Code__c	The label and API name say "Code". The values are Strategic, SMB, Enterprise and Mid-Market. The description is just "Segment."	Are these codes or names? Is it the account's segment or the deal's? It also shares "Enterprise" and "Mid-Market" with Deal_Size_Category__c, which is calculated from Amount.
+Proposed descriptions (only where the evidence supports one):
+
+Revenue_Type__c: "Type of revenue arrangement for this deal. Values: Rental, Product Sale, Consignment, Service Fee." This depends on the free-text claim being confirmed as wrong.
+Primary_Product_Line__c: replace "Hydration" with "Hydration and Nutrition" in the value list.
+Renewal_Term_Months__c: "Renewal term in months agreed with the customer." Please confirm it holds a month count.
+Contract_Signed_Date__c: "Date the contract was countersigned by the customer's legal representative." I dropped the reference-number sentence because the metadata doesn't say where that goes.
+Technical_Evaluation_Date__c: no draft. The evidence conflicts, and the description's "whether completed" and "recommendation" content has no matching field.
+Pilot_Feedback__c, ACV__c, Expected_Units__c, Segment_Code__c: no draft until the type or source is confirmed.
+B. Missing descriptions (blank)
+
+
+
+Field	Evidence	Draft
+DeliveryInstallationStatus__c	The values are Yet to begin, In progress and Completed.	"Status of delivery/installation for this opportunity. Values: Yet to begin, In progress, Completed." This is based on the label and values only. Confirm whether it applies to every deal.
+ARR_Impact__c	Currency field, label only.	None. Whether it means net-new, incremental or total ARR isn't in the metadata.
+TCV__c	Currency field, label only.	None. I won't expand the abbreviation without confirmation. Contract_Term_Months__c mentions "total contract value", but that isn't proof this field is it.
+Custom_Pricing_Ref__c	string(255), label only.	None. What it refers to isn't stated.
+Upsell_Flag__c	Checkbox, label only. It overlaps Deal_Type__c = Expansion and Sales_Motion__c = Expand.	None. Confirm how it differs from those two.
+OrderNumber__c (8), TrackingNumber__c (12)	Short strings, label only.	None. I can't tell which order or system the numbers come from.
+CurrentGenerators__c, MainCompetitors__c	Strings (100), label only.	None. Competitor__c is a separate picklist with a description. Confirm how these relate to it.
+C. Placeholder text
+Integration_Scope__c: "TBD — to be defined with the solutions team before go-live." It's a string(255) and nothing says what it holds. No draft.
+Pricing_Model__c: "TODO — confirm pricing model taxonomy with finance before activating." The picklist values are Per Unit, Volume Band, Custom and Subscription. The description says the taxonomy isn't confirmed, so I won't draft one.
+D. Vague or circular descriptions
+
+
+
+Field	Evidence	What needs clarification	Draft
+Close_Quarter__c	"Indicates close quarter." It's a string(255).	Calendar or fiscal quarter? What format? The standard FiscalQuarter and Fiscal fields already exist.	None
+Deal_Source__c	"Deal source." Values: Event, Inbound, Outbound, Partner.	How does it differ from the standard LeadSource and from Partner_Sourced__c?	"Origin of the deal. Values: Event, Inbound, Outbound, Partner." This is value-only and doesn't resolve the overlap.
+Deal_Status__c	"Indicates the current status of this deal." Values: Active, Closed, On Hold, Stalled.	How does it relate to StageName and IsClosed? Who sets it?	"Current status of the deal. Values: Active, Closed, On Hold, Stalled." The overlap is unresolved.
+Risk_Category__c	"Indicates the level of risk… assessed by the deal desk." Values: Low, Medium, High, Critical.	What kind of risk is it (commercial, delivery, credit)?	"Level of risk associated with this opportunity, as assessed by the deal desk. Values: Low, Medium, High, Critical."
+Sales_Motion__c	"Sales motion applied to this opportunity." Values: Land, Expand, Retain, Partner-Led.	The description just repeats the label. How does it differ from Deal_Type__c (New Logo, Expansion, Renewal, Reactivation)? Partner-Led overlaps Partner_Sourced__c.	None
+Internal_Flag__c	"Used by the team for internal tracking."	Which team, and tracking what?	None
+Ops_Reference__c	"Contains the ops reference value for this deal."	The description just repeats the label. What does it reference?	None
+MEDDIC_Score__c	"MEDDIC qualification score assigned… by the account executive." Type double.	What is the scale or range, and is it a sum of components?	None
+Stage_Override__c	"Manually override the stage if the automation has not updated it correctly. Select… from the list below." Values mirror the standard stages.	Does it write to StageName, or only record an intent? What process reads it? "List below" refers to UI text, not metadata.	None
+Old_CRM_Stage__c	"May no longer reflect current usage."	Hedged wording. Is it read-only history?	None
+E. Cross-cutting items to confirm
+Currency: several descriptions use CHF thresholds (Deal_Size_Category__c, Decision_Maker_Identified__c, Executive_Sponsor__c). Expected_Margin__c says "the org's default currency". I didn't check the org currency, so confirm the thresholds match it.
+Behaviour claims I couldn't verify: many descriptions describe workflows, such as "controlled by the approval workflow", "triggers the expedition kit workflow" and "populated automatically". I didn't retrieve automation, so I can't say whether these are true.
+Calculated fields: Deal_Size_Category__c and Win_Probability_Band__c are confirmed as formula (text) fields. I didn't retrieve the formulas, so the thresholds in their descriptions are unchecked.
+Instruction-style wording: QBR_Flag__c and Deal_Review_Submitted__c read as UI instructions ("Check the box before…"). They're usable as written but would be clearer as definitions.
+F. No issue found
+These descriptions agree with the label, API name and type, or with the picklist values I retrieved: Approval_Status__c, Competitor__c, Deal_Type__c, Loss_Reason__c, Gear_Categories_In_Scope__c, Seasonal_Delivery_Window__c, Implementation_Complexity__c, Pipeline_Flag__c, Executive_Sponsor__c (User), Primary_Contact__c (Contact), Contract_Term_Months__c, Discount_Percent__c, Expected_Margin__c, Legacy_Forecast_Category__c, Legacy_Opp_Id__c, Partner_Name__c, Partner_Sourced__c, Pilot_Start_Date__c, Technical_Win__c, UIAA_Certified_Products__c, Legal_Review_Required__c, Handoff_Complete__c, Discount_Approved__c, Decision_Maker_Identified__c and Expedition_Kit_Deal__c. I checked the value lists in Approval_Status__c, Competitor__c, Deal_Type__c, Loss_Reason__c, Gear_Categories_In_Scope__c, Seasonal_Delivery_Window__c and Pipeline_Flag__c against the org. Primary_Product_Line__c is in section A because of the one mismatched value. The other fields in this list I checked only against label and type.
+
+Two limits on this review. Primary_Contact__c duplicates the standard ContactId field, and I haven't checked how the two differ. The picklist value lists came back from a capped query, so confirm the full lists before treating any of them as complete.
+
+If you want any of the drafts applied to the org later, tell me which ones and I'll make that change then.

@@ -1,0 +1,155 @@
+Agentforce Vibes, chat 2 · 17 December 2026
+First message: Salesforce's published wording, sent in chat mode
+Second message: Salesforce's published review prompt, sent in Plan mode
+The username and the org name were removed. Nothing else was changed.
+
+===== REPLY 1: FIELD LIST =====
+
+I pulled the Opportunity field metadata from your org, "[org name removed]". It's the only authenticated org, and your workspace config uses it as the default. The query was a scoped SOQL query on EntityParticle, so the results are live and exact. It returned 105 fields, 41 standard and 64 custom.
+
+Standard fields (41)
+
+
+
+
+Field	Label	Type
+Id	Opportunity ID	id
+IsDeleted	Deleted	boolean
+AccountId	Account ID	reference
+IsPrivate	Private	boolean
+Name	Name	string (120), required
+Description	Description	textarea (32000)
+StageName	Stage	picklist, required
+Amount	Amount	currency
+Probability	Probability (%)	percent
+ExpectedRevenue	Expected Amount	currency
+TotalOpportunityQuantity	Quantity	double
+CloseDate	Close Date	date, required
+Type	Opportunity Type	picklist
+NextStep	Next Step	string
+LeadSource	Lead Source	picklist
+IsClosed	Closed	boolean
+IsWon	Won	boolean
+ForecastCategory	Forecast Category	picklist, required
+ForecastCategoryName	Forecast Category	picklist
+CampaignId	Campaign ID	reference
+HasOpportunityLineItem	Has Line Item	boolean
+Pricebook2Id	Price Book ID	reference
+OwnerId	Owner ID	reference, required
+CreatedDate	Created Date	datetime
+CreatedById	Created By ID	reference
+LastModifiedDate	Last Modified Date	datetime
+LastModifiedById	Last Modified By ID	reference
+SystemModstamp	System Modstamp	datetime
+LastActivityDate	Last Activity	date
+PushCount	Push Count	integer
+LastStageChangeDate	Last Stage Change Date	datetime
+LastSyncTime	Last Sync Time	datetime
+FiscalQuarter	Fiscal Quarter	integer
+FiscalYear	Fiscal Year	integer
+Fiscal	Fiscal Period	string
+ContactId	Contact ID	reference
+LastViewedDate	Last Viewed Date	datetime
+LastReferencedDate	Last Referenced Date	datetime
+HasOpenActivity	Has Open Activity	boolean
+HasOverdueTask	Has Overdue Task	boolean
+LastAmountChangedHistoryId	Opportunity History ID	reference
+LastCloseDateChangedHistoryId	Opportunity History ID	reference
+Custom fields (64), with the __c suffix dropped from each API name:
+
+Picklists (22): DeliveryInstallationStatus, Approval_Status, Competitor, Deal_Source, Deal_Status, Deal_Type, Implementation_Complexity, Loss_Reason, Pipeline_Flag, Pricing_Model, Primary_Product_Line, Revenue_Type, Risk_Category, Sales_Motion, Seasonal_Delivery_Window, Segment_Code, Stage_Override
+These 17 are the single-select picklists. Gear_Categories_In_Scope is a multipicklist, listed below.
+Multipicklist (1): Gear_Categories_In_Scope
+Currency (6): ACV, ARR_Impact, Expected_Margin, Expected_Units, TCV
+Expected_Units is typed as currency.
+Number (double) (5): Contract_Term_Months, Discount_Percent, MEDDIC_Score, Renewal_Term_Months
+Date (4): Contract_Signed_Date, Pilot_Start_Date, Technical_Evaluation_Date
+Reference (2): Executive_Sponsor, Primary_Contact
+Boolean (15): Deal_Review_Submitted, Decision_Maker_Identified, Discount_Approved, Expedition_Kit_Deal, Handoff_Complete, Internal_Flag, Legal_Review_Required, Partner_Sourced, Pilot_Feedback, QBR_Flag, Technical_Win, UIAA_Certified_Products, Upsell_Flag
+Text (string) (20): TrackingNumber (12), OrderNumber (8), CurrentGenerators (100), MainCompetitors (100), Close_Quarter, Custom_Pricing_Ref, Integration_Scope, Legacy_Forecast_Category, Legacy_Opp_Id, Negotiation_Notes, Negotiation_Summary, Old_CRM_Stage, Ops_Reference, Partner_Name, Stakeholder_Map_Notes, Deal_Size_Category (1300), Win_Probability_Band (1300)
+The last two have a length of 1300, which suggests formula fields.
+The counts in the groups above are approximate. I grouped them by eye, so the table and the raw field list are the reliable source.
+
+I only pulled name, label, type, nullability and length, not picklist values, formulas, help text or field-level security. I can run any of these next:
+
+Picklist values for specific fields, for example StageName or Loss_Reason__c
+Field-level permissions
+Custom field details such as formulas, required flags and descriptions
+The full sf sobject describe, which is very large
+
+===== REPLY 2: REVIEW =====
+
+Proposed plan
+I couldn't retrieve the custom field descriptions, so this review is partial. The query that would return them (FieldDefinition.Description) was blocked by a Plan Mode hook that says the session is read-only. The block is enforced by the application, so I didn't retry the query or look for another way around it. No changes were made.
+
+The consequence is that I can't say which custom fields have missing or ambiguous descriptions. I never saw a description, so any claim about one would be invented. The only evidence I have is the label, API name, data type and length from the earlier retrieval.
+
+Standard vs. custom
+Standard: every field without a __c suffix, such as Name, StageName, Amount, CloseDate, ContactId and ForecastCategory.
+Custom: every field ending in __c, from DeliveryInstallationStatus__c through Win_Probability_Band__c.
+Findings from label, API name and type only
+These are inconsistencies between what the label or name implies and what the field is. None of them involves a description.
+
+1. Expected_Units__c
+
+Evidence: The label is "Expected Units" and the data type is currency.
+What needs clarification: A count of units would not normally be a currency field. Either the type is wrong or the label doesn't describe the field.
+Draft description: None. I don't know whether this holds units or a monetary amount.
+2. Pilot_Feedback__c
+
+Evidence: The label is "Pilot Feedback" and the data type is boolean.
+What needs clarification: The label reads like free-text feedback, but the field holds true or false. It could mean "feedback was received" or "feedback was positive", and the metadata doesn't say which.
+Draft description: None.
+3. Negotiation_Notes__c and Negotiation_Summary__c
+
+Evidence: Both are 255-character strings with closely related labels.
+What needs clarification: The difference between a note and a summary isn't stated. Users may not know which field to use.
+Draft description: None.
+4. Competitor__c, MainCompetitors__c and CurrentGenerators__c
+
+Evidence:
+Competitor__c is a picklist.
+MainCompetitors__c is a 100-character string.
+CurrentGenerators__c is a 100-character string.
+What needs clarification: The picklist and the text field appear to capture the same concept. "Current Generator(s)" could mean an incumbent supplier or something else, and I can't tell which from the metadata.
+Draft description: None.
+5. Custom fields that overlap standard fields
+
+Custom field	Possible standard counterpart	Evidence
+Stage_Override__c	StageName	Both are picklists.
+Deal_Status__c	StageName	Both are picklists.
+Deal_Type__c	Type	Both are picklists.
+Deal_Source__c	LeadSource	Both are picklists.
+Primary_Contact__c	ContactId	Both are references.
+Legacy_Forecast_Category__c	ForecastCategory	Name similarity only.
+Win_Probability_Band__c	Probability	Name similarity only.
+For each pair, I can see only the name similarity, not whether the fields are redundant, a replacement or a deliberate split. Someone needs to confirm how each custom field relates to the standard one.
+
+Draft descriptions: None.
+6. Generic or opaque names
+
+Components:
+Pipeline_Flag__c, Internal_Flag__c, QBR_Flag__c, Upsell_Flag__c
+Ops_Reference__c, Custom_Pricing_Ref__c
+Segment_Code__c
+Legacy_Opp_Id__c, Old_CRM_Stage__c
+Evidence: The labels and API names don't say what is flagged, what the reference points to, or what the codes mean. For Segment_Code__c, picklist values would help, but I haven't retrieved them.
+What needs clarification: The business meaning of each one.
+Draft descriptions: None.
+7. Formula-like text fields
+
+Components: Deal_Size_Category__c and Win_Probability_Band__c.
+Evidence: Both are strings with length 1300, unlike the 255 on most other text fields.
+What needs clarification: This pattern may indicate a formula field, but I haven't confirmed that. If they are formulas, the inputs and thresholds should be documented. I can't state them from the metadata I have.
+Draft descriptions: None.
+8. Possible domain mismatch (needs confirmation)
+
+Components: Expedition_Kit_Deal__c, Gear_Categories_In_Scope__c, UIAA_Certified_Products__c and Seasonal_Delivery_Window__c.
+Evidence: The names suggest an outdoor-gear product context. The org is named "[org name removed]", and other fields suggest SaaS-style deals (ARR_Impact__c, ACV__c, TCV__c).
+What needs clarification: Whether these fields belong to the same business process as the rest. I'm not asserting that they don't.
+Draft descriptions: None.
+Draft descriptions
+I drafted none, deliberately. With only label, type and length, a description would just restate the label or guess at the business meaning.
+
+To finish the review
+I need the custom field descriptions, which Plan Mode currently blocks. The picklist values and formula definitions would let me check items 6 and 7 against evidence. If you leave Plan Mode, I can retrieve them and complete the description-based findings. Or if you have the descriptions elsewhere, you can paste them in.

@@ -6,10 +6,12 @@ data/description_cache.json
 CLAUDE.md
 PLAN.md
 PROGRESS.md
-__pycache__/
 logs_and_observations.md
+_local/
 
-# Generated Salesforce DX source for the demo org (scripts/seed_demo_org.py)
+__pycache__/
+
+# Generated Salesforce DX source for the demo org (scripts/00_a_seed_demo_org.py)
 demo_org/
 
 # Run outputs: every run writes new ones. Committed examples are in data/sample/

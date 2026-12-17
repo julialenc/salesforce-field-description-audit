@@ -1,18 +1,12 @@
-# Contributing
+# Working With This Code
 
-Contributions are welcome. This document explains how to contribute effectively.
+The project is closed and not maintained, so issues and pull requests will not be reviewed. You are welcome to fork it and build on it under the licence below. This page explains how to change the code safely and check a change.
 
----
-
-## Before You Start
-
-Read the wiki before opening an issue or submitting a pull request:
+Start with the wiki:
 
 - `wiki/02_how_it_works.md` — pipeline logic and classifier rules
-- `wiki/03_experiment_and_validation.md` — how to validate changes using the training and test sets
-- `wiki/05_architecture_and_reproducibility.md` — what is stable core vs swappable seam
-
-Understanding the design intent will save you time and make your contribution easier to review.
+- `wiki/03_experiment_and_validation.md` — how changes were validated, and the known limits
+- `wiki/05_architecture_and_reproducibility.md` — what is stable core and what can be swapped
 
 ---
 
@@ -22,9 +16,9 @@ Run order of the scripts: `00_` prepare (setup check; seeding and parity check f
 
 ### What is safe to change
 
-- **Free to tune:** prompt wording, classifier patterns, batch size, model choice. After any change, run the checks below. Prompt and classifier tuning for v0.1 is closed; a change should come with its measurement (see `ROADMAP.md` for the open questions)
+- **Free to tune:** prompt wording, classifier patterns, batch size, model choice. After any change, run the checks below. A change should come with its measurement (open questions: wiki 03, "Known limits and open questions")
 - **Prompt examples** must be invented fields that appear in no dataset, or results stop meaning anything
-- **Discuss before changing:** the four statuses, the R1–R9 rule set, the three-prompt routing — they are deliberate design decisions, explained in wiki 02 and 05
+- **Change with care:** the four statuses, the R1–R9 rule set, the three-prompt routing — they are deliberate design decisions, explained in wiki 02 and 05
 
 ### Checking a change
 
@@ -50,43 +44,7 @@ Two optional inputs in `config.yml` give the model more to work from: `options.n
 
 ---
 
-## What Contributions Are Welcome
-
-**Most welcome:**
-- Improvements to classifier rules (R1–R9) — better precision, fewer false positives
-- Improvements to prompt quality (Prompt A, B, C) — higher Admin approval rate
-- Additional LLM provider implementations (Bedrock and Vertex AI: stubs with guidance are in Script 1; until then the scripts refuse these providers with a clear message)
-- Testing on a real org's metadata (sandbox), with Azure OpenAI or another company-approved provider: the pipeline has only been measured on synthetic data
-- Bug fixes
-- Documentation improvements
-
-**Not in scope (for now):**
-- Changing the core status model (FLAGGED / UNCERTAIN / REVIEWED / SKIPPED)
-- Changing the two-script pipeline structure
-- Adding a UI or web interface (planned for a future stage)
-- Adding dependencies beyond the minimal set in `requirements.txt`
-
----
-
-## How to Contribute
-
-### 1. Open an issue first
-
-For anything beyond a small bug fix, open an issue before writing code. Describe what you want to change and why. This avoids wasted effort if the change is out of scope or conflicts with planned work.
-
-### 2. Fork and branch
-
-Fork the repository and create a branch from `main`. Use a descriptive branch name:
-
-```
-classifier/fix-r7-false-positive-on-common-acronyms
-prompts/improve-prompt-c-keep-threshold
-providers/implement-bedrock
-```
-
-### 3. Make your changes
-
-Keep changes focused. One logical change per pull request.
+## If You Change the Classifier or a Prompt
 
 If you change the classifier, validate it against the training set (no LLM needed):
 - `python scripts/03_c_validate_classifier.py data/sf_metadata_raw_training.json` — no new mismatches compared with the accepted limits listed in wiki 03
@@ -99,16 +57,9 @@ If you change a prompt:
 - Keep the `assumptions` and `missing` lists in every prompt's output format. An example in a prompt must not state anything its input does not support: the model follows an example more closely than a rule
 - When you add a prohibition ("do not invent"), state its boundary too ("this is about what you add, not about removing what the original says"). Without it, the model overshoots
 
-### 4. Do not commit secrets
+### Do not commit secrets
 
 `config.yml` is in `.gitignore`. Never commit credentials, API keys, or Salesforce authentication details. If you add new configuration keys, add them to `config.example.yml` with placeholder values and clear comments.
-
-### 5. Submit a pull request
-
-Open a pull request against `main`. In the description, explain:
-- What you changed and why
-- How you validated the change (classifier test results, prompt evaluation, etc.)
-- Any known limitations or trade-offs
 
 ---
 

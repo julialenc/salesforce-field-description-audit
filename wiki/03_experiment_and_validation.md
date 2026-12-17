@@ -607,4 +607,14 @@ Assessment: Phase 2 Definition of Done NOT met (Tab A 60% against 80%)
 
 ---
 
-*This document will be updated as experiment phases are completed.*
+## Known Limits and Open Questions
+
+The project was closed in December 2026 after a [comparison with Agentforce Vibes](../vibes_comparison/README.md). These points were open at that time:
+
+- **No real organization.** Every result here is on synthetic data. A pilot would have measured the share of drafts an Admin approves as written, how often a fact is missing that only the business has, and the Admin's time per 100 fields
+- **The org context file is written by hand.** It made the largest difference, and its coverage explains most of the gap on the test set. A script that turns the Missing questions of a first run into a draft glossary would make it easier to write
+- **Prompt C removes sentences of good descriptions.** On the Developer Edition run, 20 of 123 REVIEWED fields were rewritten and about 10 of those lost a sentence, more than on the training file (3 of 17). The org also sends the field label; whether that causes it was not tested
+- **The Step 2 rules do not generalise well.** On the test set, R8 matched 2 of 8 labelled fields and R6 2 of 4. Their keyword lists fit how the training set was written
+- **R4 checks whether picklist values are named, not whether they are explained.** "Values: Low, Medium, High" passes although nothing says what separates them
+- **Long descriptions.** Salesforce allows 1,000 characters; the prompts aim for 255, and rewrites of longer originals lose a clause
+- **Free models.** The prompts need about 7,500 tokens of fixed text per call, more than Groq's free tier allows. Cerebras works but asks for a payment method
